@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { AnimatePresence, motion, MotionConfig, useScroll, useSpring } from 'framer-motion'
+import { AnimatePresence, motion, MotionConfig, useScroll, useSpring, type MotionStyle } from 'framer-motion'
 import { ChevronDown, ArrowLeft, FolderKanban, Cpu } from 'lucide-react'
 import { usePortfolio, closePage } from '../portfolio/state'
 import { EXPERIENCE, HIGHLIGHTS } from './data'
@@ -10,7 +10,11 @@ const reveal = { initial: { opacity: 0, y: 48 }, whileInView: { opacity: 1, y: 0
 
 function Card({ x }: { x: typeof EXPERIENCE[number] }) {
   const [open, setOpen] = useState(false)
-  return <motion.article className="card glass" style={{ '--c': x.color } as React.CSSProperties} {...reveal}>
+return <motion.article
+  className="card glass"
+  style={{ '--c': x.color } as MotionStyle}
+  {...reveal}
+>
     <span className="node"><x.Icon size={20} /></span>
     <span className="badge">{x.badge}</span>
     <h3>{x.role}</h3><div className="org">{x.org}</div>
