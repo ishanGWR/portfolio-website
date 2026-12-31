@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Canvas } from '@react-three/fiber'
 import { Environment, Sky } from '@react-three/drei'
 import { Physics } from '@react-three/rapier'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { City } from './world/City'
 import { Vegetation } from './world/Vegetation'
 import { Colliders } from './game/Colliders'
@@ -23,6 +24,7 @@ function App() {
   const paused = useGame(s => s.paused), mode = useGame(s => s.mode)
   const aboutOpen = usePortfolio(s => s.open === 'about' || s.open === 'projects' || s.open === 'skills' || s.open === 'experience' || s.open === 'contact')
   return <>
+    <SpeedInsights />
     <Canvas frameloop={aboutOpen ? 'never' : 'always'} shadows={quality !== 'low'} dpr={quality === 'high' ? [1, 2] : quality === 'medium' ? 1 : 0.7} camera={{ position: [31, 5, -12], fov: 55, far: 3000 }}>
       <Environment resolution={512}><Sky sunPosition={[80, 50, 40]} /></Environment>
       <Atmosphere /><City /><Vegetation /><Pedestrians />
