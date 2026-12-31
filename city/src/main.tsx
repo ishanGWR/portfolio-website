@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Canvas } from '@react-three/fiber'
 import { Environment, Sky } from '@react-three/drei'
 import { Physics } from '@react-three/rapier'
+import { Analytics } from '@vercel/analytics/react'
 import { City } from './world/City'
 import { Vegetation } from './world/Vegetation'
 import { Colliders } from './game/Colliders'
@@ -31,6 +32,7 @@ function App() {
     </Canvas>
     <PortfolioUI />
     <Hud />
+    <Analytics />
     <p>WASD or arrows move, Space handbrake, E exit/enter, R reset, N time of day, P rain, Esc pause</p>
     {mode === 'drive' && <b id="speed" style={{ position: 'fixed', right: 24, bottom: 20, color: '#fff', font: '600 36px system-ui', textShadow: '0 1px 6px #000' }} />}
     {paused && <div style={{ position: 'fixed', inset: 0, background: '#000a', display: 'grid', placeContent: 'center' }}>
