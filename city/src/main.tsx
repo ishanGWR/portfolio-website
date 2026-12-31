@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Canvas } from '@react-three/fiber'
 import { Environment, Sky } from '@react-three/drei'
 import { Physics } from '@react-three/rapier'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { City } from './world/City'
 import { Vegetation } from './world/Vegetation'
 import { Colliders } from './game/Colliders'
@@ -36,6 +37,7 @@ function App() {
     {paused && <div style={{ position: 'fixed', inset: 0, background: '#000a', display: 'grid', placeContent: 'center' }}>
       <button onClick={() => useGame.setState({ paused: false })} style={{ font: '20px system-ui', padding: '12px 32px' }}>Resume</button>
     </div>}
+    <SpeedInsights />
   </>
 }
 createRoot(document.getElementById('root')!).render(<App />)
